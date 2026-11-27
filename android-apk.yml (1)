@@ -1,4 +1,4 @@
-name: Build Android APK
+name: Build SENSI APK
 
 on:
   workflow_dispatch:
@@ -24,12 +24,19 @@ jobs:
           gradle-version: '8.9'
 
       - name: Extract Android project
-        run: unzip -q aim-master-ai-mvp-v2.zip -d source
+        run: unzip -q aim-master-ai-mvp-v2.zip-d source
 
-      - name: Build debug APK
+      - name: Fix JVM target
+        run: |
+          F=$(find source -path "*/app/build.gradle*" | head -n1)
+          echo "Arquivo: $F"
+          sed -i -E "s/VERSION_1_8/VERSION_17/g; s/jvmTarget *= *[\"']1\.8[\"']/jvmTarget = \"17\"/g" "$F"
+          grep -n -E "VERSION_|jvmTarget" "$F"
+
+      - name: Build APK
         run: gradle --no-daemon -p source/aim-master-ai assembleDebug
 
-      - name: Upload APK artifact
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: SENSI-debug-apk
