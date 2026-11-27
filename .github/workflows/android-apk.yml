@@ -25,6 +25,11 @@ jobs:
           gradle-version: '8.9'
 
       - name: Extract Android project
+            - name: Fix JVM target.     
+          F=$(ls source/aim-master-ai/app/build.gradle* | head -n1)
+          sed -i -E "s/VERSION_1_8/VERSION_17/g; s/jvmTarget *= *[\"']1\.8[\"']/jvmTarget = \"17\"/g" "$F"
+          sed -i '0,/android *{/s//android {\n    compileOptions {\n        sourceCompatibility = JavaVersion.VERSION_17\n        targetCompatibility = JavaVersion.VERSION_17\n    }\n    kotlinOptions {\n        jvmTarget = "17"\n    }/' "$F"
+          cat "$F"
         run: unzip -q aim-master-ai-mvp-v2.zip -d source
 
       - name: Build APK
