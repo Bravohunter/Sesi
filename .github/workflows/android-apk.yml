@@ -24,7 +24,7 @@ jobs:
           gradle-version: '8.9'
 
       - name: Extract Android project
-        run: unzip -q NOME-DO-SEU-ARQUIVO.zip -d source
+        run: unzip -q aim-master-ai-mvp-v2.zip -d source
 
       - name: Fix JVM target
         run: |
