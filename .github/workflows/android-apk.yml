@@ -28,10 +28,22 @@ jobs:
 
       - name: Fix JVM target
         run: |
-          F=$(find source -path "*/app/build.gradle*" | head -n1)
-          echo "Arquivo: $F"
-          sed -i -E "s/VERSION_1_8/VERSION_17/g; s/jvmTarget *= *[\"']1\.8[\"']/jvmTarget = \"17\"/g" "$F"
-          grep -n -E "VERSION_|jvmTarget" "$F"
+          F=source/aim-master-ai/app/build.gradle.kts
+          cat >> "$F" <<'EOF'
+
+          android {
+              compileOptions {
+                  sourceCompatibility = JavaVersion.VERSION_17
+                  targetCompatibility = JavaVersion.VERSION_17
+              }
+          }
+
+          kotlin {
+              jvmToolchain(17)
+          }
+          EOF
+          echo "----- final do arquivo -----"
+          tail -n 15 "$F"
 
       - name: Build APK
         run: gradle --no-daemon -p source/aim-master-ai assembleDebug
